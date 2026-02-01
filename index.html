@@ -12,6 +12,7 @@
             align-items: center;
             height: 100vh;
             margin: 0;
+            overflow: hidden;
         }
         .card {
             background: white;
@@ -21,14 +22,10 @@
             box-shadow: 0 10px 30px rgba(0,0,0,0.2);
             max-width: 360px;
             position: relative;
+            z-index: 2;
         }
-        h1 {
-            color: #ff4b6e;
-        }
-        p {
-            font-size: 16px;
-            color: #444;
-        }
+        h1 { color: #ff4b6e; }
+        p { color: #444; }
         .heart {
             font-size: 40px;
             animation: beat 1s infinite;
@@ -38,15 +35,13 @@
             50% { transform: scale(1.2); }
             100% { transform: scale(1); }
         }
-        .buttons {
-            margin-top: 20px;
-        }
         button {
             padding: 12px 20px;
             border-radius: 30px;
             font-size: 16px;
             cursor: pointer;
             border: none;
+            margin: 10px;
         }
         .yes {
             background: #ff4b6e;
@@ -54,46 +49,75 @@
         }
         .no {
             background: #ccc;
-            color: black;
             position: absolute;
+        }
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            display: none;
+            z-index: 1;
         }
     </style>
 </head>
 <body>
-    <div class="card">
-        <div class="heart">❤️</div>
-        <h1>Deepali 💖</h1>
-        <p>(My Aalu 🥔)</p>
-        <p>
-            You make my world brighter, my days happier,  
-            and my heart calmer just by being you.
-        </p>
-        <h2>Will you be my Valentine? 🌹</h2>
 
-        <div class="buttons">
-            <button class="yes" onclick="alert('Yayyy! I knew it ❤️🥰')">
-                YES 💘
-            </button>
-            <button class="no" id="noBtn">
-                NO 🙈
-            </button>
-        </div>
-    </div>
+<!-- Romantic Music -->
+<audio id="music" autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
 
-    <script>
-        const noBtn = document.getElementById("noBtn");
+<div class="confetti" id="confetti"></div>
 
-        noBtn.addEventListener("mouseover", () => {
-            const card = document.querySelector(".card");
-            const maxX = card.offsetWidth - noBtn.offsetWidth;
-            const maxY = card.offsetHeight - noBtn.offsetHeight;
+<div class="card">
+    <div class="heart">❤️</div>
+    <h1>Deepali 💖</h1>
+    <p>(My Aalu 🥔)</p>
+    <p>
+        You make my world brighter, my days happier,  
+        and my heart calmer just by being you.
+    </p>
+    <h2>Will you be my Valentine? 🌹</h2>
 
-            const randomX = Math.floor(Math.random() * maxX);
-            const randomY = Math.floor(Math.random() * maxY);
+    <button class="yes" onclick="celebrate()">YES 💘</button>
+    <button class="no" id="noBtn">NO 🙈</button>
+</div>
 
-            noBtn.style.left = randomX + "px";
-            noBtn.style.top = randomY + "px";
-        });
-    </script>
+<script>
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    function celebrate() {
+        document.getElementById("confetti").style.display = "block";
+        alert("Yayyy! I knew it ❤️🥰\nHappy Valentine’s Day 💖");
+        for (let i = 0; i < 150; i++) {
+            const c = document.createElement("div");
+            c.innerHTML = "🎉";
+            c.style.position = "fixed";
+            c.style.left = Math.random() * 100 + "vw";
+            c.style.top = "-10px";
+            c.style.fontSize = "24px";
+            c.style.animation = "fall 3s linear";
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), 3000);
+        }
+    }
+</script>
+
+<style>
+@keyframes fall {
+    to { transform: translateY(100vh); }
+}
+</style>
+
 </body>
 </html>
