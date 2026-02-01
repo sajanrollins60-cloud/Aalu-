@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>For Deepali ❤️</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 360px;
+            position: relative;
+        }
+        h1 {
+            color: #ff4b6e;
+        }
+        p {
+            font-size: 16px;
+            color: #444;
+        }
+        .heart {
+            font-size: 40px;
+            animation: beat 1s infinite;
+        }
+        @keyframes beat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        .buttons {
+            margin-top: 20px;
+        }
+        button {
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+        }
+        .yes {
+            background: #ff4b6e;
+            color: white;
+        }
+        .no {
+            background: #ccc;
+            color: black;
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="heart">❤️</div>
+        <h1>Deepali 💖</h1>
+        <p>(My Aalu 🥔)</p>
+        <p>
+            You make my world brighter, my days happier,  
+            and my heart calmer just by being you.
+        </p>
+        <h2>Will you be my Valentine? 🌹</h2>
+
+        <div class="buttons">
+            <button class="yes" onclick="alert('Yayyy! I knew it ❤️🥰')">
+                YES 💘
+            </button>
+            <button class="no" id="noBtn">
+                NO 🙈
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById("noBtn");
+
+        noBtn.addEventListener("mouseover", () => {
+            const card = document.querySelector(".card");
+            const maxX = card.offsetWidth - noBtn.offsetWidth;
+            const maxY = card.offsetHeight - noBtn.offsetHeight;
+
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            noBtn.style.left = randomX + "px";
+            noBtn.style.top = randomY + "px";
+        });
+    </script>
+</body>
+</html>
